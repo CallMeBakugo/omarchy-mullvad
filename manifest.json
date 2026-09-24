@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "bakugo.mullvad",
+  "name": "Mullvad VPN",
+  "version": "1.0.0",
+  "author": "bakugo",
+  "license": "MIT",
+  "description": "Read-only Mullvad VPN status: an ON/OFF chip in the bar, with relay, visible location, and features in a click panel.",
+  "kinds": ["bar-widget"],
+  "activation": "on-demand",
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Mullvad VPN",
+    "description": "Glanceable VPN state chip. Click for the relay, visible location, and enabled features - exactly what `mullvad status -v` reports. No controls; connect/disconnect stays in the terminal.",
+    "category": "Network",
+    "aliases": ["mullvad", "vpn"],
+    "allowMultiple": false,
+    "defaults": {
+      "refreshIntervalSec": 15
+    },
+    "schema": [
+      { "key": "refreshIntervalSec", "type": "integer", "label": "Refresh interval (seconds)", "min": 5, "max": 300, "step": 5, "defaultValue": 15 }
+    ]
+  }
+}
