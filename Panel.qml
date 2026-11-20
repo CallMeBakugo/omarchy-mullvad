@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Read-only Mullvad VPN status. The bar shows a small ON/OFF chip; the click
@@ -15,15 +16,15 @@ Panel {
   ipcTarget: "bakugo.mullvad"
   manageIpc: false
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
   readonly property color dim: Qt.darker(foreground, 1.55)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
   readonly property var vpn: statusModel.status
   readonly property bool connected: !!vpn && vpn.connected === true
   readonly property bool transitional: !!vpn && (vpn.connecting === true || vpn.disconnecting === true)
-  readonly property bool daemonDown: !!vpn && vpn.daemonDown === true
+  readonly property bool unavailable: !!vpn && vpn.unavailable === true
   readonly property bool lockdown: !!vpn && Array.isArray(vpn.features) && vpn.features.indexOf("Lockdown Mode") >= 0
 
   function alpha(c, a) { return Qt.rgba(c.r, c.g, c.b, a) }
@@ -75,14 +76,14 @@ Panel {
     id: button
     anchors.fill: parent
     bar: root.bar
-    text: root.vpn === null ? "" : (root.connected ? "ON" : (root.transitional ? "··" : "OFF"))
+    text: root.vpn === null ? "" : root.connected ? "ON" : root.transitional ? "··" : root.vpn.disconnected ? "OFF" : "?"
     foreground: root.connected ? root.foreground : (root.transitional ? root.dim : root.urgent)
     active: false
     fontSize: Style.font.caption
     horizontalMargin: 7
     verticalPadding: 5
     tooltipText: {
-      if (root.daemonDown) return "Mullvad daemon not running"
+      if (root.unavailable) return "Mullvad · " + root.vpn.state
       if (!root.vpn) return ""
       if (root.connected) return "Mullvad connected · " + (root.vpn.relay || "relay unknown")
         + (root.vpn.location ? " · " + root.vpn.location : "")
@@ -188,7 +189,7 @@ Panel {
 
           // ---------- Daemon problem ----------
           BorderSurface {
-            visible: root.daemonDown
+            visible: root.unavailable
             width: parent.width
             implicitHeight: daemonText.implicitHeight + Style.spacing.xl * 2
             color: root.alpha(root.urgent, 0.10)
@@ -203,8 +204,10 @@ Panel {
               anchors.verticalCenter: parent.verticalCenter
               anchors.leftMargin: Style.space(12)
               anchors.rightMargin: Style.space(12)
-              visible: root.daemonDown
-              text: "The Mullvad daemon is not running.\nStart it with: sudo systemctl start mullvad-daemon"
+              visible: root.unavailable
+              text: root.vpn?.state === "Blocked"
+                ? "Mullvad reports that the connection is blocked."
+                : "Could not confirm the tunnel status. Check the Mullvad app or run mullvad status."
               color: root.dim
               font.family: root.fontFamily
               font.pixelSize: Style.font.caption

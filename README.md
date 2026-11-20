@@ -6,7 +6,7 @@ See whether your Mullvad tunnel is up without leaving the Omarchy bar. The **ON/
 
 ## Install
 
-Requires Omarchy 4.x with Quickshell and the [Mullvad VPN Linux app](https://mullvad.net/en/download/vpn/linux). The `mullvad` command must be on your `PATH`, and the Mullvad daemon supplies the status.
+Requires Omarchy 4.x with Quickshell and the [Mullvad VPN Linux app](https://mullvad.net/en/download/vpn/linux). The `mullvad` command must be on your `PATH`, and the Mullvad daemon supplies the status. GNU `timeout` from coreutils limits each query.
 
 ```sh
 omarchy plugin add https://github.com/CallMeBakugo/omarchy-mullvad.git --enable
@@ -14,7 +14,7 @@ omarchy plugin add https://github.com/CallMeBakugo/omarchy-mullvad.git --enable
 
 ## Use
 
-- Left-click to open the details panel. The badge distinguishes a disconnected tunnel from an unavailable daemon and shows a separate state during connection changes.
+- Left-click to open the details panel. The badge shows **ON** for a confirmed connection, **OFF** for confirmed disconnection, **··** during a transition, and **?** if status is unavailable. A failed, timed-out, or stale probe clears previous connection details.
 - Right-click, or press **R** in the panel, to refresh. The default refresh interval is 15 seconds.
 - Manage your VPN connection from Mullvad or the terminal.
 
