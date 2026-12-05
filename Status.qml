@@ -72,10 +72,10 @@ Item {
 
   // Lines look like:
   //   Connected
-  //       Relay:                  us-nyc-wg-805 (23.234.102.3:15974/UDP)
+  //       Relay:                  se-sto-wg-001 (192.0.2.1:15974/UDP)
   //       Features:               DAITA, Dns Content Blocker, ...
   //       Tunnel interface:       wg0-mullvad
-  //       Visible location:       USA, New York, NY. IPv4: 23.234.102.126
+  //       Visible location:       Sweden, Stockholm. IPv4: 192.0.2.2
   function parseStatus(output) {
     var lines = String(output || "").split("\n")
     var state = trim(lines[0])

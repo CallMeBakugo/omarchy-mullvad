@@ -44,7 +44,7 @@ Panel {
     refreshIntervalSec: Math.max(5, Number(root.setting("refreshIntervalSec", 15)))
   }
 
-  IpcHandler {
+  ShellIpc {
     target: root.ipcTarget
     function open(): void { root.open() }
     function close(): void { root.close() }

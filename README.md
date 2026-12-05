@@ -2,7 +2,7 @@
 
 See whether your Mullvad tunnel is up without leaving the Omarchy bar. The **ON/OFF** badge opens a read-only breakdown of the relay, tunnel interface, visible location, and enabled features reported by the Mullvad CLI.
 
-![Mullvad VPN showing the connected state](preview.png)
+[![Mullvad VPN showing the connected state](preview.png)](docs/panel.png)
 
 ## Install
 
