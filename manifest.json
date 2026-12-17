@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "bakugo.mullvad",
   "name": "Mullvad VPN",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "author": "bakugo",
   "license": "MIT",
   "description": "Read-only Mullvad VPN status, relay, and tunnel details in the Omarchy bar.",

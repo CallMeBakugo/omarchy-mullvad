@@ -54,34 +54,39 @@ Panel {
     function refresh(): string { statusModel.refreshNow(); return "ok" }
   }
 
-  // ---- bar chip: bordered rectangle with ON / OFF ------------------------
-
-  // The chip backdrop sits behind the button and paints the "rectangle";
-  // the button supplies text, hover, tooltip, and the press.
-  BorderSurface {
-    id: chipBackdrop
-    anchors.horizontalCenter: parent.horizontalCenter
-    anchors.verticalCenter: parent.verticalCenter
-    width: parent.width
-    height: Style.space(18)
-    radius: Math.min(Style.cornerRadius, height / 2)
-    color: root.connected
-      ? root.alpha(root.foreground, 0.10)
-      : root.alpha(root.urgent, 0.14)
-    borderSpec: Border.flat(
-      root.connected ? root.alpha(root.foreground, 0.45) : root.alpha(root.urgent, 0.55), 1)
-  }
-
+  // Reserve the same space for ON and OFF so the other widgets stay put.
   WidgetButton {
     id: button
     anchors.fill: parent
     bar: root.bar
     text: root.vpn === null ? "" : root.connected ? "ON" : root.transitional ? "··" : root.vpn.disconnected ? "OFF" : "?"
-    foreground: root.connected ? root.foreground : (root.transitional ? root.dim : root.urgent)
-    active: false
-    fontSize: Style.font.caption
-    horizontalMargin: 7
-    verticalPadding: 5
+    fixedWidth: vertical ? barSize : Style.space(42)
+    fixedHeight: vertical ? Style.space(30) : barSize
+    labelVisible: false
+
+    Rectangle {
+      anchors.centerIn: parent
+      width: Math.min(parent.width, Style.space(36))
+      height: Math.min(parent.height, Style.space(24))
+      radius: Style.space(4)
+      color: root.connected ? "#52df91" : root.vpn?.disconnected ? "#ff6873" : "#f8c76b"
+      scale: button.pressScale
+
+      Text {
+        anchors.fill: parent
+        anchors.margins: Style.space(2)
+        textFormat: Text.PlainText
+        text: button.text
+        color: "#111820"
+        font.family: root.fontFamily
+        font.pixelSize: Style.font.title
+        font.bold: true
+        fontSizeMode: Text.Fit
+        horizontalAlignment: Text.AlignHCenter
+        verticalAlignment: Text.AlignVCenter
+      }
+    }
+
     tooltipText: {
       if (root.unavailable) return "Mullvad · " + root.vpn.state
       if (!root.vpn) return ""

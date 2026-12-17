@@ -14,7 +14,7 @@ omarchy plugin add https://github.com/CallMeBakugo/omarchy-mullvad.git --enable
 
 ## Use
 
-- Left-click to open the details panel. The badge shows **ON** for a confirmed connection, **OFF** for confirmed disconnection, **··** during a transition, and **?** if status is unavailable. A failed, timed-out, or stale probe clears previous connection details.
+- Left-click to open the details panel. The badge shows green **ON** when connected and red **OFF** when disconnected. Amber **··** indicates a transition and amber **?** means the status is unavailable or blocked. A failed, timed-out, or stale probe clears previous connection details.
 - Right-click, or press **R** in the panel, to refresh. The default refresh interval is 15 seconds.
 - Manage your VPN connection from Mullvad or the terminal.
 
