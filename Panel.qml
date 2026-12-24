@@ -91,7 +91,6 @@ Panel {
       if (root.unavailable) return "Mullvad · " + root.vpn.state
       if (!root.vpn) return ""
       if (root.connected) return "Mullvad connected · " + (root.vpn.relay || "relay unknown")
-        + (root.vpn.location ? " · " + root.vpn.location : "")
       return "Mullvad " + String(root.vpn.state || "disconnected").toLowerCase()
     }
     onPressed: function(buttonCode) {
